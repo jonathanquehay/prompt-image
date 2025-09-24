@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Prompts Publicitarios PRO</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1><i class="fas fa-magic"></i> Generador de Prompts Publicitarios PRO</h1>
+            <p><i class="fas fa-robot"></i> Crea prompts JSON profesionales con IA para generar imágenes publicitarias avanzadas</p>
+        </header>
+
+        <div class="app-layout">
+            <!-- Configuration Panel -->
+            <div class="config-panel">
+                <!-- Tema del Negocio -->
+                <div class="card">
+                    <div class="card__header">
+                        <h3>💼 Tema del Negocio</h3>
+                    </div>
+                    <div class="card__body">
+                        <div class="form-group">
+                            <label for="tema" class="form-label">Describe tu negocio</label>
+                            <input type="text" id="tema" class="form-control" placeholder="Ej: Restaurante de comida italiana, Tienda de ropa urbana, Gimnasio moderno..." required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tipo de Plataforma -->
+                <div class="card">
+                    <div class="card__header">
+                        <h3>📱 Tipo de Plataforma</h3>
+                    </div>
+                    <div class="card__body">
+                        <div class="form-group">
+                            <select id="plataforma" class="form-control" required>
+                                <option value="" disabled selected>Selecciona una plataforma</option>
+                                <option value="instagram-post">📷 Instagram Post</option>
+                                <option value="instagram-story">📱 Instagram Story</option>
+                                <option value="facebook-post">👥 Facebook Post</option>
+                                <option value="tiktok">🎵 TikTok</option>
+                                <option value="whatsapp-banner">💬 WhatsApp Banner</option>
+                                <option value="youtube-thumbnail">📺 YouTube Thumbnail</option>
+                                <option value="pinterest-pin">📌 Pinterest Pin</option>
+                                <option value="flyer-digital">📄 Flyer Digital</option>
+                                <option value="personalizado">✨ Personalizado</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Estilo Visual -->
+                <div class="card">
+                    <div class="card__header">
+                        <h3>🎨 Estilo Visual</h3>
+                    </div>
+                    <div class="card__body">
+                        <div class="visual-styles-grid" id="visualStylesGrid">
+                            <div class="visual-style-card" data-style="fast-food">
+                                <input type="radio" name="visualStyle" value="fast-food" id="style-fast-food">
+                                <div class="visual-style-name">Comida Rápida</div>
+                                <div class="visual-style-description">Naranja vibrante, dinámico</div>
+                            </div>
+                            <div class="visual-style-card" data-style="healthy">
+                                <input type="radio" name="visualStyle" value="healthy" id="style-healthy">
+                                <div class="visual-style-name">Saludable/Natural</div>
+                                <div class="visual-style-description">Verde fresco, limpio</div>
+                            </div>
+                            <div class="visual-style-card" data-style="premium">
+                                <input type="radio" name="visualStyle" value="premium" id="style-premium">
+                                <div class="visual-style-name">Premium/Elegante</div>
+                                <div class="visual-style-description">Rojo/negro, sofisticado</div>
+                            </div>
+                            <div class="visual-style-card" data-style="modern">
+                                <input type="radio" name="visualStyle" value="modern" id="style-modern">
+                                <div class="visual-style-name">Moderno/Juvenil</div>
+                                <div class="visual-style-description">Pasteles, suave</div>
+                            </div>
+                            <div class="visual-style-card" data-style="promotional">
+                                <input type="radio" name="visualStyle" value="promotional" id="style-promotional">
+                                <div class="visual-style-name">Promocional/Energético</div>
+                                <div class="visual-style-description">Amarillo, impactante</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Layout de Producto -->
+                <div class="card">
+                    <div class="card__header">
+                        <h3>📐 Layout de Producto</h3>
+                    </div>
+                    <div class="card__body">
+                        <div class="form-group">
+                            <label for="tamañoImagenPrincipal" class="form-label">Tamaño de imagen principal (%): <span id="tamañoImagenDisplay">70</span></label>
+                            <input type="range" id="tamañoImagenPrincipal" min="30" max="90" value="70" class="slider">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Posición del producto</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="posicionProducto" value="izquierda">
+                                    <span class="radio-mark"></span>
+                                    Izquierda
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="posicionProducto" value="centro" checked>
+                                    <span class="radio-mark"></span>
+                                    Centro
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="posicionProducto" value="derecha">
+                                    <span class="radio-mark"></span>
+                                    Derecha
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="multiplesProductos">
+                                    <span class="checkmark"></span>
+                                    Múltiples productos (2-3)
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="sombraDramaticaProducto">
+                                    <span class="checkmark"></span>
+                                    Sombra dramática en productos
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Elementos decorativos</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="ingredientesFlotantes">
+                                    <span class="checkmark"></span>
+                                    <i class="fas fa-leaf"></i> Ingredientes flotantes
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="particulasLuz">
+                                    <span class="checkmark"></span>
+                                    <i class="fas fa-sparkles"></i> Partículas/Luz
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="emojisTemáticos">
+                                    <span class="checkmark"></span>
+                                    <i class="fas fa-smile"></i> Emojis temáticos
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="formasGeométricas">
+                                    <span class="checkmark"></span>
+                                    <i class="fas fa-shapes"></i> Formas geométricas
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Configuración de Texto -->
+                <div class="card">
+                    <div class="card__header">
+                        <h3>✍️ Configuración de Texto</h3>
+                    </div>
+                    <div class="card__body">
+                        <div class="form-group">
+                            <label for="textoPrincipal" class="form-label">Texto principal (headline)</label>
+                            <input type="text" id="textoPrincipal" class="form-control" placeholder="Título principal de tu publicidad">
+                        </div>
+                        <div class="form-group">
+                            <label for="textoSecundario" class="form-label">Texto secundario/descriptivo</label>
+                            <input type="text" id="textoSecundario" class="form-control" placeholder="Descripción o texto adicional">
+                        </div>
+                        <div class="form-group">
+                            <label for="precio" class="form-label">Precio/Oferta</label>
+                            <input type="text" id="precio" class="form-control" placeholder="$19.99, 50% OFF, etc.">
+                        </div>
+                        <div class="form-group">
+                            <label for="llamadaAccion" class="form-label">Llamada a la acción</label>
+                            <input type="text" id="llamadaAccion" class="form-control" placeholder="¡Compra ahora!, ¡Llama ya!, etc.">
+                        </div>
+                        <div class="form-group">
+                            <label for="contacto" class="form-label">Información de contacto</label>
+                            <input type="text" id="contacto" class="form-control" placeholder="Teléfono o información de contacto">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Efectos Tipográficos -->
+                <div class="card">
+                    <div class="card__header">
+                        <h3>🔤 Efectos Tipográficos</h3>
+                    </div>
+                    <div class="card__body">
+                        <div class="form-group">
+                            <label for="estiloTexto" class="form-label">Estilo de texto</label>
+                            <select id="estiloTexto" class="form-control">
+                                <option value="bold-sans">Bold Sans Serif - Clásico y legible</option>
+                                <option value="texto-3d">Texto 3D con relieve - Efecto tridimensional</option>
+                                <option value="sombra-dramatica">Sombra dramática - Sombras profundas</option>
+                                <option value="contorno">Texto con contorno - Borde visible</option>
+                                <option value="metalico">Metálico/Dorado - Acabado metálico</option>
+                                <option value="neon-glow">Neón/Glow - Efecto luminoso</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Elementos Decorativos -->
+                <div class="card">
+                    <div class="card__header">
+                        <h3>✨ Elementos Decorativos</h3>
+                    </div>
+                    <div class="card__body">
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="elementosFlotantes">
+                                <span class="checkmark"></span>
+                                Elementos flotantes
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label for="intensidadEfectos" class="form-label">Intensidad de efectos (1-10): <span id="intensidadDisplay">5</span></label>
+                            <input type="range" id="intensidadEfectos" min="1" max="10" value="5" class="slider">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Iconos de Redes Sociales -->
+                <div class="card">
+                    <div class="card__header">
+                        <h3>📲 Iconos de Redes Sociales</h3>
+                    </div>
+                    <div class="card__body">
+                        <div class="form-group">
+                            <div class="social-icons-grid" id="socialIconsGrid">
+                                <div class="social-icon-item" data-value="whatsapp">
+                                    <i class="fab fa-whatsapp"></i>
+                                    <span class="icon-label">WhatsApp</span>
+                                </div>
+                                <div class="social-icon-item" data-value="instagram">
+                                    <i class="fab fa-instagram"></i>
+                                    <span class="icon-label">Instagram</span>
+                                </div>
+                                <div class="social-icon-item" data-value="facebook">
+                                    <i class="fab fa-facebook"></i>
+                                    <span class="icon-label">Facebook</span>
+                                </div>
+                                <div class="social-icon-item" data-value="tiktok">
+                                    <i class="fab fa-tiktok"></i>
+                                    <span class="icon-label">TikTok</span>
+                                </div>
+                                <div class="social-icon-item" data-value="youtube">
+                                    <i class="fab fa-youtube"></i>
+                                    <span class="icon-label">YouTube</span>
+                                </div>
+                                <div class="social-icon-item" data-value="pinterest">
+                                    <i class="fab fa-pinterest"></i>
+                                    <span class="icon-label">Pinterest</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="ubicacionIconos" class="form-label">Ubicación de iconos</label>
+                            <select id="ubicacionIconos" class="form-control">
+                                <option value="esquina">Esquina</option>
+                                <option value="junto-cta">Junto al CTA</option>
+                                <option value="centro-inferior">Centro inferior</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Tamaño de iconos</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="tamañoIconos" value="pequeño">
+                                    <span class="radio-mark"></span>
+                                    Pequeño
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="tamañoIconos" value="mediano" checked>
+                                    <span class="radio-mark"></span>
+                                    Mediano
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="tamañoIconos" value="grande">
+                                    <span class="radio-mark"></span>
+                                    Grande
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Configuración de Fondo -->
+                <div class="card">
+                    <div class="card__header">
+                        <h3>🌅 Configuración de Fondo</h3>
+                    </div>
+                    <div class="card__body">
+                        <div class="form-group">
+                            <label class="form-label">Tipo de fondo</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="tipoFondo" value="degradado-suave" checked>
+                                    <span class="radio-mark"></span>
+                                    Degradado suave
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="tipoFondo" value="color-sólido">
+                                    <span class="radio-mark"></span>
+                                    Color sólido
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="tipoFondo" value="textura">
+                                    <span class="radio-mark"></span>
+                                    Textura
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="tipoFondo" value="oscuro-elegante">
+                                    <span class="radio-mark"></span>
+                                    Oscuro elegante
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="tipoFondo" value="claro-minimalista">
+                                    <span class="radio-mark"></span>
+                                    Claro minimalista
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botón Generar -->
+                <div class="generate-section">
+                    <button type="button" id="generarPrompt" class="btn btn--primary btn--lg btn--full-width">
+                        <i class="fas fa-rocket"></i> Generar Prompt JSON
+                    </button>
+                </div>
+            </div>
+
+            <!-- Result Panel -->
+            <div class="result-panel">
+                <!-- Prompt JSON Generado -->
+                <div class="card">
+                    <div class="card__header">
+                        <h3><i class="fas fa-file-code"></i> Prompt JSON Generado</h3>
+                        <div class="result-actions">
+                            <span class="character-count" id="characterCount">0 caracteres</span>
+                        </div>
+                    </div>
+                    <div class="card__body">
+                        <div id="jsonOutput" class="json-output">
+                            <div class="placeholder">
+                                <i class="fas fa-hand-point-right placeholder-icon"></i>
+                                <p>Completa el formulario y haz clic en "Generar Prompt JSON" para crear tu prompt.</p>
+                                <p class="text-secondary">Los campos obligatorios son: Tema del Negocio y Plataforma</p>
+                            </div>
+                        </div>
+                        <div class="action-buttons">
+                            <button type="button" id="copiarJSON" class="btn btn--outline" disabled>
+                                <i class="fas fa-copy"></i> Copiar
+                            </button>
+                            <button type="button" id="regenerarPrompt" class="btn btn--outline" disabled>
+                                <i class="fas fa-redo"></i> Regenerar
+                            </button>
+                            <button type="button" id="guardarPrompt" class="btn btn--outline" disabled>
+                                <i class="fas fa-save"></i> Guardar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Configuración OpenAI -->
+                <div class="card openai-card">
+                    <div class="card__header">
+                        <h3><i class="fas fa-robot"></i> Configuración OpenAI API</h3>
+                        <div class="api-status" id="apiStatus">
+                            <i class="fas fa-circle status-indicator" id="statusIndicator"></i>
+                            <span id="statusText">Desconectado</span>
+                        </div>
+                    </div>
+                    <div class="card__body">
+                        <div class="form-group">
+                            <label for="apiKey" class="form-label">API Key de OpenAI (opcional)</label>
+                            <input type="password" id="apiKey" class="form-control" placeholder="sk-proj-...">
+                            <div class="form-help">
+                                <i class="fas fa-info-circle"></i>
+                                Opcional: Ingresa tu API key para funciones avanzadas. Si no tienes una, usaremos la clave demo incluida.
+                            </div>
+                        </div>
+                        <div class="openai-actions">
+                            <button type="button" id="probarConexion" class="btn btn--outline btn--sm">
+                                <i class="fas fa-plug"></i> Probar Conexión
+                            </button>
+                            <button type="button" id="mejorarIA" class="btn btn--primary btn--sm" disabled>
+                                <i class="fas fa-magic"></i> 🤖 Mejorar con IA
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Preview del Resultado -->
+                <div class="card">
+                    <div class="card__header">
+                        <h3><i class="fas fa-eye"></i> Preview del Resultado Esperado</h3>
+                    </div>
+                    <div class="card__body">
+                        <div id="previewContent" class="preview-content">
+                            <p class="text-secondary">Genera un prompt para ver el preview aquí.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cómo Usar el Prompt -->
+                <div class="card usage-info">
+                    <div class="card__header">
+                        <h3><i class="fas fa-question-circle"></i> Cómo Usar el Prompt</h3>
+                    </div>
+                    <div class="card__body">
+                        <ol class="usage-steps">
+                            <li><i class="fas fa-check-circle"></i> Configura todos los campos del formulario</li>
+                            <li><i class="fas fa-check-circle"></i> Haz clic en "Generar Prompt JSON"</li>
+                            <li><i class="fas fa-check-circle"></i> Opcionalmente, mejora el prompt con IA</li>
+                            <li><i class="fas fa-check-circle"></i> Copia el JSON generado</li>
+                            <li><i class="fas fa-check-circle"></i> Pégalo en DALL-E 3, Midjourney, Stable Diffusion, etc.</li>
+                            <li><i class="fas fa-check-circle"></i> Genera tu imagen publicitaria profesional</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast notifications -->
+    <div id="toast" class="toast hidden">
+        <i class="fas fa-check-circle toast-icon"></i>
+        <span id="toastMessage"></span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
